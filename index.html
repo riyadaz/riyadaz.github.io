@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riya Mohandas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --terracotta: #c4622d;
+      --gold: #d4a847;
+      --cream: #faf6f0;
+      --warm-white: #fff9f3;
+      --ink: #1e1712;
+      --muted: #7c6e62;
+      --border: #e8ddd0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    nav {
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4rem;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+    .nav-links { list-style: none; display: flex; gap: 2.5rem; }
+    .nav-links a {
+      color: #b0a090;
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      min-height: calc(100vh - 60px);
+    }
+    .hero-left {
+      padding: 5rem 4rem 5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--warm-white);
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: up 0.7s 0.15s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1.5px;
+      background: var(--terracotta);
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: up 0.7s 0.3s forwards;
+    }
+    h1 em { font-style: italic; color: var(--terracotta); }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 46ch;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: up 0.7s 0.45s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: up 0.7s 0.6s forwards;
+    }
+    .btn {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.8rem 2rem;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-filled { background: var(--terracotta); color: white; }
+    .btn-filled:hover { background: #a8521f; transform: translateY(-2px); }
+    .btn-outline { border: 1.5px solid var(--ink); color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: #c8a87a;
+    }
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0;
+      animation: fadeIn 1.2s 0.5s forwards;
+    }
+    .hero-right-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem 2rem;
+      background: linear-gradient(transparent, rgba(20,14,10,0.65));
+      color: rgba(255,255,255,0.75);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1s 1s forwards;
+    }
+
+    .intro {
+      padding: 6rem 5rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 6rem;
+      align-items: start;
+      border-top: 1px solid var(--border);
+    }
+    .intro-sidebar .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+    }
+    .gold-bar { width: 40px; height: 2px; background: var(--gold); margin-bottom: 1.5rem; }
+    .intro-body p {
+      font-size: 0.975rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.1rem;
+    }
+
+    .pillars {
+      background: var(--ink);
+      padding: 5rem;
+    }
+    .pillars .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .pillars h2 { color: var(--cream); margin-bottom: 3rem; }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.07);
+    }
+    .pillar {
+      background: var(--ink);
+      padding: 2.25rem 2rem 2.75rem;
+      border-top: 2px solid transparent;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .pillar:hover { border-color: var(--gold); background: rgba(255,255,255,0.03); }
+    .pillar-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .pillar h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+      font-weight: 400;
+    }
+    .pillar p {
+      font-size: 0.85rem;
+      color: #8a7e74;
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    .contact {
+      padding: 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .contact .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .contact p.sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 38ch;
+      margin-bottom: 2rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 0.85rem; }
+    .c-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .c-link:hover { color: var(--terracotta); }
+    .c-icon {
+      width: 38px; height: 38px;
+      border: 1.5px solid var(--border);
+      display: grid; place-items: center;
+      font-size: 0.85rem; flex-shrink: 0;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .c-link:hover .c-icon { border-color: var(--terracotta); background: var(--terracotta); color: white; }
+
+    .contact-photo { position: relative; }
+    .contact-photo img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-tag {
+      position: absolute;
+      top: -1rem; right: -1rem;
+      background: var(--terracotta);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      padding: 0.4rem 1rem;
+    }
+
+    footer {
+      background: var(--ink);
+      color: #5a5048;
+      text-align: center;
+      padding: 1.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    @keyframes up {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @media (max-width: 860px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 320px; }
+      .hero-left { padding: 3rem 1.75rem; }
+      .intro { grid-template-columns: 1fr; padding: 3rem 1.75rem; gap: 2rem; }
+      .pillars { padding: 3rem 1.75rem; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; padding: 3rem 1.75rem; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Riya Mohandas</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="travels.html">Travels</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+
+    <h1>Hi, I'm<br><em>Riya</em><br>Mohandas.</h1>
+    <p class="hero-desc">I love to understand the world through its food, its people, and architecture.</p>
+    <div class="hero-btns">
+      <a href="travels.html" class="btn btn-filled">My Travels →</a>
+      <a href="#contact" class="btn btn-outline">Say Hello</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="riya_photo.jpg" alt="Colorful colonial street in Cartagena, Colombia" />
+    <div class="hero-right-overlay">Cartagena, Colombia</div>
+  </div>
+</section>
+
+<section class="intro" id="about">
+  <div class="intro-sidebar">
+    <p class="section-tag">About Me</p>
+    <h2>Why I travel</h2>
+    <div class="gold-bar"></div>
+  </div>
+  <div class="intro-body">
+    <p>
+      My name is Riya Mohandas, and I've always been curious about how differently people live around the world. The food, the way people interact, what the buildings look like, what the streets feel like at different times of day is something that has always fascinated me.
+    </p>
+    <p>
+      I grew up interested in why the same things like food, celebrations, family look so different depending on where you are. That curiosity turned into a real passion for researching destinations beyond just the tourist spots, but digging into the history and the culture behind what you actually see when you get there.
+    </p>
+    <p>
+      Every trip has taught me something I genuinely couldn't have learned otherwise. Cartagena showed me how a city's architecture carries its whole history in it. In Mykonos, I loved how everyday life and tourism somehow coexist in the same tiny alleyways. In Istanbul, I saw the mix of Europe and Asia in the food, the architecture, the energy of the city. Those are the moments that make me love traveling.
+    </p>
+  </div>
+</section>
+
+<section class="pillars">
+  <p class="section-tag">What Drives Me</p>
+  <h2>Three things I seek in every destination</h2>
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <h3>Culture &amp; History</h3>
+      <p>I explore museums, wander old towns, and go on tours with local tour guides to know more about their city's past.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <h3>Food &amp; Ritual</h3>
+      <p>Eating local is non-negotiable. Whether it's from a street stall or a small neighborhood restaurant, food is one of the best ways to experience a culture.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <h3>Human Connection</h3>
+      <p>Some of the most memorable parts of traveling come from simple conversations with people you meet along the way.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <p class="section-tag">Get In Touch</p>
+    <h2>Let's connect</h2>
+    <p class="sub">Whether you have a travel recommendation or just want to chat — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="mailto:riya.daz@gmail.com" class="c-link">
+        <span class="c-icon">✉</span>
+        riya.daz@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/riyadaz" target="_blank" rel="noopener" class="c-link">
+        <span class="c-icon">in</span>
+        linkedin.com/in/riyadaz
+      </a>
+      <a href="https://www.instagram.com/riya.mohandas" target="_blank" rel="noopener" class="c-link">
+        <span class="c-icon">◎</span>
+        @riya.mohandas
+      </a>
+    </div>
+  </div>
+  <div class="contact-photo">
+    <img src="photo2.jpg" alt="Mykonos alleyway" />
+    <span class="photo-tag">Mykonos, Greece</span>
+  </div>

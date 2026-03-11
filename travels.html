@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riya Mohandas — Travels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --terracotta: #c4622d; --gold: #d4a847; --cream: #faf6f0;
+      --warm-white: #fff9f3; --ink: #1e1712; --muted: #7c6e62; --border: #e8ddd0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.75; }
+    nav { background: var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 4rem; height: 60px; position: sticky; top: 0; z-index: 99; }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--cream); text-decoration: none; letter-spacing: 0.05em; }
+    .nav-links { list-style: none; display: flex; gap: 2.5rem; }
+    .nav-links a { color: #b0a090; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .page-header { background: var(--ink); padding: 5rem 5rem 4.5rem; position: relative; overflow: hidden; }
+    .page-header::after { content: 'TRAVELS'; position: absolute; right: -1rem; bottom: -3rem; font-family: 'Cormorant Garamond', serif; font-size: 10rem; color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none; }
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem; opacity: 0; animation: up 0.6s 0.1s forwards; }
+    h2.page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 300; color: var(--cream); line-height: 1.1; max-width: 20ch; opacity: 0; animation: up 0.6s 0.25s forwards; }
+    h2.page-title em { font-style: italic; color: var(--gold); }
+    .page-header p.sub { color: #8a7e74; font-weight: 300; font-size: 0.95rem; max-width: 52ch; margin-top: 1.25rem; opacity: 0; animation: up 0.6s 0.4s forwards; }
+    main { max-width: 1080px; margin: 0 auto; padding: 0 3rem 6rem; }
+    .dest { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: start; margin-top: 5.5rem; }
+    .dest.flip { direction: rtl; }
+    .dest.flip > * { direction: ltr; }
+    hr.rule { border: none; border-top: 1px solid var(--border); margin: 0 -3rem; }
+    .dest-img { position: relative; }
+    .dest-img img { width: 100%; height: 360px; object-fit: cover; display: block; filter: saturate(1.05) contrast(1.03); }
+    .dest-img::after { content: ''; position: absolute; top: 10px; left: 10px; right: -10px; bottom: -10px; border: 1.5px solid var(--border); z-index: -1; }
+    .img-cap { font-size: 0.75rem; color: var(--muted); font-style: italic; margin-top: 0.7rem; letter-spacing: 0.04em; }
+    .dest-text .section-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); font-weight: 500; margin-bottom: 0.5rem; }
+    h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 400; color: var(--ink); line-height: 1.2; margin-bottom: 0.75rem; }
+    .gold-bar { width: 36px; height: 2px; background: var(--gold); margin-bottom: 1.5rem; }
+    .dest-text p { font-size: 0.95rem; color: var(--muted); font-weight: 300; margin-bottom: 1rem; }
+    .list-label { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--ink); margin: 1.5rem 0 0.6rem; }
+    ul.dash-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    ul.dash-list li { display: flex; gap: 0.75rem; font-size: 0.875rem; color: var(--muted); font-weight: 300; }
+    ul.dash-list li::before { content: '—'; color: var(--terracotta); flex-shrink: 0; }
+    .bucket { background: var(--ink); padding: 4.5rem 3rem 5rem; margin-top: 5.5rem; }
+    .bucket .section-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.75rem; }
+    .bucket h3 { color: var(--cream); margin-bottom: 0.5rem; }
+    .bucket > p { font-size: 0.9rem; color: #8a7e74; font-weight: 300; margin-bottom: 2.5rem; max-width: 50ch; }
+    .bucket-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.06); }
+    .bucket-item { background: var(--ink); padding: 1.5rem 1.25rem 2rem; border-top: 2px solid transparent; transition: border-color 0.25s; }
+    .bucket-item:hover { border-color: var(--gold); }
+    .bucket-flag { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .bucket-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--cream); font-weight: 400; margin-bottom: 0.3rem; }
+    .bucket-item p { font-size: 0.78rem; color: #6a6058; font-weight: 300; line-height: 1.5; }
+    .contact-strip { margin-top: 5.5rem; background: var(--warm-white); border: 1px solid var(--border); padding: 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; }
+    .contact-strip h3 { color: var(--ink); margin-bottom: 0.4rem; }
+    .contact-strip p { font-size: 0.9rem; color: var(--muted); font-weight: 300; max-width: 42ch; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.65rem; }
+    .c-link { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; color: var(--ink); font-size: 0.875rem; transition: color 0.2s; }
+    .c-link:hover { color: var(--terracotta); }
+    .c-icon { width: 34px; height: 34px; border: 1.5px solid var(--border); display: grid; place-items: center; font-size: 0.8rem; flex-shrink: 0; transition: border-color 0.2s, background 0.2s, color 0.2s; }
+    .c-link:hover .c-icon { border-color: var(--terracotta); background: var(--terracotta); color: white; }
+    footer { background: var(--ink); color: #5a5048; text-align: center; padding: 1.75rem; font-size: 0.78rem; letter-spacing: 0.06em; }
+    footer a { color: var(--gold); text-decoration: none; }
+    @keyframes up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 860px) {
+      nav { padding: 0 1.5rem; } .nav-links { gap: 1.5rem; }
+      .page-header { padding: 3rem 1.75rem; } main { padding: 0 1.5rem 4rem; }
+      .dest { grid-template-columns: 1fr; gap: 2.5rem; } .dest.flip { direction: ltr; }
+      .bucket { padding: 3rem 1.75rem; } .bucket-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-strip { flex-direction: column; padding: 2rem 1.75rem; } hr.rule { margin: 0 -1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Riya Mohandas</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="travels.html" class="active">Travels</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="page-header">
+  <p class="eyebrow">Around the World</p>
+  <h2 class="page-title">Places that have <em>stayed</em> with me.</h2>
+  <p class="sub">A look at some of the destinations that I have traveled to and what I took away from each one.</p>
+</header>
+
+<main>
+
+  <!-- CARTAGENA -->
+  <section class="dest" id="cartagena">
+    <div class="dest-img">
+      <img src="riya_photo.jpg" alt="Colonial street in Cartagena, Colombia" />
+      <p class="img-cap">Centro Histórico, Cartagena de Indias, Colombia</p>
+    </div>
+    <div class="dest-text">
+      <p class="section-tag">South America</p>
+      <h3>Cartagena, Colombia</h3>
+      <div class="gold-bar"></div>
+      <p>
+        Cartagena was one of those places that genuinely surprised me. I knew it would be colorful, but I wasn't prepared for how alive the Old City actually feels. The yellow and coral facades aren't just pretty, they're telling a story about who built this place and why. Walking through the walled city, you're constantly reminded that this was a major hub of the colonial trade, and that history sits right there on the surface.
+      </p>
+      <p>
+        What I found most interesting was the contrast between the Old City and the Getsemaní neighborhood just outside the walls. Getsemaní is rawer and more local with street art everywhere, cumbia coming out of open windows. It felt more honest than the polished tourist streets, and I ended up spending most of my time there.
+      </p>
+      <p class="list-label">Highlights from this trip:</p>
+      <ul class="dash-list">
+        <li>Getsemaní at night — better food and way more local than inside the walls</li>
+        <li>Fried empanadas and fresh coconut water from a street cart near Plaza Trinidad</li>
+        <li>Day trip to the Rosario Islands</li>
+        <li>Watching people dance in Plaza de los Coches at dusk, totally unprompted</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- MYKONOS -->
+  <section class="dest flip" id="mykonos">
+    <div class="dest-img">
+      <img src="photo2.jpg" alt="White-washed alleyway with bougainvillea in Mykonos, Greece" />
+      <p class="img-cap">Mykonos Town (Chora), Greece</p>
+    </div>
+    <div class="dest-text">
+      <p class="section-tag">Greece</p>
+      <h3>Mykonos, Greece</h3>
+      <div class="gold-bar"></div>
+      <p>
+        Mykonos has a reputation as a party island, which is fair, but there's a lot more to it if you get up early enough. The Chora in the morning, before the crowds, is one of the more beautiful places I've been.
+      </p>
+      <p>
+        The architecture is what got me. Every building is whitewashed, every door and shutter is a slightly different shade of blue, red, or green, and bougainvillea grows over everything. It looks almost too perfect, but it's been built and maintained this way for centuries. There's a reason every photo from Mykonos looks the same because the place really does look like that.
+      </p>
+      <p>
+        The food was also better than I expected. Greek island food is simple but really, really good.
+      </p>
+      <p class="list-label">Things worth doing:</p>
+      <ul class="dash-list">
+        <li>Walk the Chora before 9am</li>
+        <li>Eat at a taverna in Little Venice right at sunset</li>
+        <li>The windmills are touristy but genuinely worth seeing in person</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ISTANBUL -->
+  <section class="dest" id="istanbul">
+    <div class="dest-img">
+      <img src="photo3.jpg" alt="View of the Bosphorus strait in Istanbul, Turkey" />
+      <p class="img-cap">The Bosphorus Strait, Istanbul, Turkey</p>
+    </div>
+    <div class="dest-text">
+      <p class="section-tag">Turkey</p>
+      <h3>Istanbul, Turkey</h3>
+      <div class="gold-bar"></div>
+      <p>
+        Istanbul is the only city I've been to that's literally on two continents, and you can actually feel that when you're there. The European side has the Grand Bazaar, the Blue Mosque, Hagia Sophia, all incredible. But taking the ferry across to the Asian side for an afternoon completely changed how I understood the city. Quieter, more residential.
+      </p>
+      <p>
+        The Bosphorus itself is something else. A ferry ride along it gives you a view of the city you can't get from the streets with mosques and minarets on one side, Ottoman-era wooden mansions on the other, cargo ships from everywhere passing through in between. It makes you realize how strategically important this place has been for basically all of recorded history.
+      </p>
+      <p>
+        The food deserves its own mention. Simit from a street cart in the morning, endless Turkish breakfasts, and some of the best kebabs I've ever had. Istanbul might be the best city in the world for eating.
+      </p>
+      <p class="list-label">What I'd recommend:</p>
+      <ul class="dash-list">
+        <li>Take the public ferry across the Bosphorus</li>
+        <li>Grab simit from a street cart in the morning while walking through the city</li>
+        <li>Hagia Sophia is worth the crowds — the history inside is genuinely insane</li>
+        <li>Try a traditional Turkish breakfast at least once</li>
+        <li>Visit a traditional Turkish bath (hammam) for a full cultural experience</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- BUCKET LIST -->
+  <section class="bucket" id="next">
+    <p class="section-tag">What's Next</p>
+    <h3>The Bucket List</h3>
+    <p>Places I'm planning to get to next.</p>
+    <div class="bucket-grid">
+      <div class="bucket-item">
+        <div class="bucket-flag">🇪🇸</div>
+        <h4>Barcelona, Spain</h4>
+        <p>Gaudí's architecture, La Boqueria, and the food scene I keep hearing about.</p>
+      </div>
+      <div class="bucket-item">
+        <div class="bucket-flag">🇨🇷</div>
+        <h4>Costa Rica</h4>
+        <p>Rainforests, volcanoes, and beaches — all in one small country.</p>
+      </div>
+      <div class="bucket-item">
+        <div class="bucket-flag">🇵🇹</div>
+        <h4>Portugal</h4>
+        <p>Lisbon's tiled buildings, the Alentejo wine region, and pastéis de nata.</p>
+      </div>
+      <div class="bucket-item">
+        <div class="bucket-flag">🇧🇷</div>
+        <h4>Brazil</h4>
+        <p>The Amazon, Salvador's Afro-Brazilian culture, and the food.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip" id="contact">
+    <div>
+      <h3>Want to contact me?</h3>
+    </div>
+    <div class="contact-links">
+      <a href="/cdn-cgi/l/email-protection#2e5c47574f004a4f546e49434f4742004d4143" class="c-link"><span class="c-icon">✉</span> <span class="__cf_email__" data-cfemail="681a011109460c0912280f05090104460b0705">[email&#160;protected]</span></a>
+      <a href="https://www.linkedin.com/in/riyadaz" target="_blank" rel="noopener" class="c-link"><span class="c-icon">in</span> linkedin.com/in/riyadaz</a>
+      <a href="https://www.instagram.com/riya.mohandas" target="_blank" rel="noopener" class="c-link"><span class="c-icon">◎</span> @riya.mohandas</a>
+    </div>
+  
